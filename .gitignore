@@ -1,0 +1,11 @@
+# credentials / secrets
+.env
+*.secret
+
+# local runtime data
+node_red_data/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

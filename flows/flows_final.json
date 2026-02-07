@@ -1,0 +1,1318 @@
+[
+    {
+        "id": "f9f18716a14f60ce",
+        "type": "tab",
+        "label": "流程 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "4cce43490f51114f",
+        "type": "junction",
+        "z": "f9f18716a14f60ce",
+        "x": 680,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "18ac5c895cc16070",
+        "type": "junction",
+        "z": "f9f18716a14f60ce",
+        "x": 700,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "ecc26120.5c01a8",
+        "type": "mongodb3",
+        "uri": "mongodb://admin:<YOUR_PASSWORD>@Mymongo:27017/?authSource=admin",
+        "name": "HKO",
+        "options": "",
+        "parallelism": "-1"
+    },
+    {
+        "id": "6f24792a.43aac",
+        "type": "ui_tab",
+        "name": "Temperature",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "4921adae.55bbbc",
+        "type": "ui_group",
+        "name": "Temperature",
+        "tab": "6f24792a.43aac",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "0602fb5b6238ad6e",
+        "type": "mongodb3",
+        "uri": "mongodb://admin:<YOUR_PASSWORD>@Mymongo:27017/?authSource=admin",
+        "name": "",
+        "options": "",
+        "parallelism": -1
+    },
+    {
+        "id": "e9f24978.c8dae8",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-dark",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "customTheme": {
+                "name": "HKSTP",
+                "default": "#4B7930",
+                "baseColor": "#371a95",
+                "baseFont": "Arial,Arial,Helvetica,sans-serif",
+                "reset": false
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#097479",
+                    "value": "#097479",
+                    "edited": true
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#097479",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#111111",
+                    "edited": true
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#333333",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#0eb8c0",
+                    "edited": true
+                },
+                "group-borderColor": {
+                    "value": "#555555",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#333333",
+                    "edited": true
+                },
+                "widget-textColor": {
+                    "value": "#eeeeee",
+                    "edited": true
+                },
+                "widget-backgroundColor": {
+                    "value": "#097479",
+                    "edited": true
+                },
+                "widget-borderColor": {
+                    "value": "#333333",
+                    "edited": true
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "4eb14bcd22c90dea",
+        "type": "ui_tab",
+        "name": "Air Quality & Weather",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "a1fd53a2aeadca12",
+        "type": "ui_tab",
+        "name": "Air + Weather Intelligence",
+        "icon": "dashboard",
+        "order": 1
+    },
+    {
+        "id": "ff91787fe4079195",
+        "type": "ui_group",
+        "name": "Dashboard",
+        "tab": "a1fd53a2aeadca12",
+        "order": 1,
+        "width": "12",
+        "collapse": false
+    },
+    {
+        "id": "45bbcaa2fa090c13",
+        "type": "ui_group",
+        "name": "Monitoring Dashboard",
+        "tab": "4eb14bcd22c90dea",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "74256ab37edce232",
+        "type": "mongodb3 in",
+        "z": "f9f18716a14f60ce",
+        "service": "_ext_",
+        "configNode": "0602fb5b6238ad6e",
+        "name": "Insert Air Quality Data",
+        "collection": "AirQualityWeather",
+        "operation": "insert",
+        "x": 1960,
+        "y": 420,
+        "wires": [
+            [
+                "0e42c406fdac535e"
+            ]
+        ]
+    },
+    {
+        "id": "e3d0eb54d0a2fc23",
+        "type": "mongodb3 in",
+        "z": "f9f18716a14f60ce",
+        "service": "_ext_",
+        "configNode": "0602fb5b6238ad6e",
+        "name": "HKO Retrieve Last Record",
+        "collection": "AirQualityWeather",
+        "operation": "findOne",
+        "x": 483,
+        "y": 165,
+        "wires": [
+            [
+                "70ed73d0a9aac717"
+            ]
+        ]
+    },
+    {
+        "id": "f015263fc9f7c2a7",
+        "type": "inject",
+        "z": "f9f18716a14f60ce",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "300",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "Timer",
+        "payload": "",
+        "payloadType": "date",
+        "x": 197,
+        "y": 165,
+        "wires": [
+            [
+                "9a7d83a7ceb9f1c4"
+            ]
+        ]
+    },
+    {
+        "id": "9a7d83a7ceb9f1c4",
+        "type": "function",
+        "z": "f9f18716a14f60ce",
+        "name": "Retrieve Last Record Query",
+        "func": "msg.payload = [\n    {\n        \"$query\": {}\n    },\n    {\n        \"sort\": {\n            \"_id\": -1\n        }\n    }\n]\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 341,
+        "y": 232,
+        "wires": [
+            [
+                "e3d0eb54d0a2fc23"
+            ]
+        ]
+    },
+    {
+        "id": "70ed73d0a9aac717",
+        "type": "function",
+        "z": "f9f18716a14f60ce",
+        "name": "Get Last updateTime",
+        "func": "if(msg.payload.hasOwnProperty('updateTime')) {\n    flow.set('lastUpdateTime', msg.payload.updateTime);\n} else {\n    flow.set('lastUpdateTime', \"\");\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 639,
+        "y": 232,
+        "wires": [
+            [
+                "d4c636c45481290d",
+                "91a661faf24d257a"
+            ]
+        ]
+    },
+    {
+        "id": "d4c636c45481290d",
+        "type": "http request",
+        "z": "f9f18716a14f60ce",
+        "name": "",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "https://www.aqhi.gov.hk/epd/ddata/html/out/aqhi_ind_rss_Eng.xml",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 840,
+        "y": 200,
+        "wires": [
+            [
+                "149834d63a0763e1"
+            ]
+        ]
+    },
+    {
+        "id": "d3d171429cac92fa",
+        "type": "json",
+        "z": "f9f18716a14f60ce",
+        "name": "",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 1230,
+        "y": 200,
+        "wires": [
+            [
+                "c8f6df3d99950dc7"
+            ]
+        ]
+    },
+    {
+        "id": "c8f6df3d99950dc7",
+        "type": "function",
+        "z": "f9f18716a14f60ce",
+        "name": "New Record Available",
+        "func": "var aqhiData = [];\nvar updateTime = new Date().toISOString();\n\nnode.warn(\"开始处理AQHI数据，payload类型: \" + typeof msg.payload);\n\n// 如果payload是字符串，尝试解析为JSON\nvar payloadData = msg.payload;\nif (typeof payloadData === 'string') {\n    try {\n        payloadData = JSON.parse(payloadData);\n        node.warn(\"成功解析字符串为JSON\");\n    } catch (e) {\n        node.error(\"JSON解析失败: \" + e.message);\n        msg.pollutionData = { data: aqhiData, updateTime: updateTime };\n        msg.needUpdate = true;\n        return msg;\n    }\n}\n\n// 处理标准RSS结构\nif (payloadData && payloadData.rss && payloadData.rss.channel) {\n    var channels = Array.isArray(payloadData.rss.channel) ? payloadData.rss.channel : [payloadData.rss.channel];\n    \n    node.warn(\"找到 \" + channels.length + \" 个channel\");\n    \n    channels.forEach(function(channel, channelIndex) {\n        var items = channel.item || [];\n        if (!Array.isArray(items)) items = [items];\n        \n        node.warn(\"Channel \" + channelIndex + \" 有 \" + items.length + \" 个item\");\n        \n        items.forEach(function(item, itemIndex) {\n            // 安全地提取标题和描述\n            var stationName = getSafeValue(item.title, \"Station_\" + channelIndex + \"_\" + itemIndex);\n            var description = getSafeValue(item.description, \"\");\n            \n            node.warn(\"处理监测站: \" + stationName);\n            node.warn(\"描述类型: \" + typeof description + \", 值: \" + description);\n            \n            // 提取AQHI值\n            var aqhiValue = extractAQHIFromDescription(description);\n            \n            node.warn(stationName + \" - 解析AQHI: \" + aqhiValue);\n            \n            if (aqhiValue > 0) {\n                aqhiData.push({\n                    station: stationName,\n                    aqhi: aqhiValue\n                });\n            }\n        });\n    });\n} else {\n    node.error(\"无法识别的RSS结构\");\n    node.warn(\"payloadData keys: \" + Object.keys(payloadData || {}));\n}\n\nmsg.pollutionData = {\n    data: aqhiData,\n    updateTime: updateTime\n};\n\n// ★ 对比上次的更新时间\nvar lastUpdate = flow.get('lastUpdateTime') || \"\";\n\nif (updateTime !== lastUpdate) {\n    msg.needUpdate = true;\n    flow.set('lastUpdateTime', updateTime);\n} else {\n    msg.needUpdate = false;\n}\n\n// ⭐ 无论 needUpdate 是否为 true，都必须把 AQHI 数据送到 Combine\nmsg.pollutionData = {\n    data: aqhiData,\n    updateTime: updateTime\n};\n\n// ⭐ 发送给 Combine（不再单独 return 到 Need Update 分支里）\nreturn msg;\n\n\n// 安全取值函数 - 处理数组和字符串\nfunction getSafeValue(value, defaultValue) {\n    if (Array.isArray(value)) {\n        return value[0] || defaultValue;\n    }\n    return value || defaultValue;\n}\n\n// AQHI提取函数 - 增强类型检查\nfunction extractAQHIFromDescription(description) {\n    // 确保description是字符串\n    var descStr = \"\";\n    if (Array.isArray(description)) {\n        descStr = description[0] || \"\";\n    } else if (typeof description === 'string') {\n        descStr = description;\n    } else {\n        return 0;\n    }\n    \n    if (!descStr) return 0;\n    \n    node.warn(\"提取AQHI的描述文本: \" + descStr.substring(0, 100));\n    \n    // 尝试多种匹配模式\n    var match1 = descStr.match(/Stations:\\s*(\\d+)/);\n    var match2 = descStr.match(/AQHI\\s*[:\\-]?\\s*(\\d+)/i);\n    var match3 = descStr.match(/\\b(\\d+)\\s*(Moderate|Low|High)/i);\n    var match4 = descStr.match(/\\b(\\d+)\\b/);\n    \n    if (match1) return parseInt(match1[1]);\n    if (match2) return parseInt(match2[1]);\n    if (match3) return parseInt(match3[1]);\n    if (match4) return parseInt(match4[1]);\n    \n    return 0;\n\n    \n}",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1440,
+        "y": 200,
+        "wires": [
+            [
+                "9b826af8010677fb"
+            ]
+        ]
+    },
+    {
+        "id": "0e42c406fdac535e",
+        "type": "debug",
+        "z": "f9f18716a14f60ce",
+        "name": "",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2170,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "149834d63a0763e1",
+        "type": "xml",
+        "z": "f9f18716a14f60ce",
+        "name": "Parse RSS XML",
+        "property": "payload",
+        "attr": "",
+        "chr": "",
+        "x": 1040,
+        "y": 200,
+        "wires": [
+            [
+                "d3d171429cac92fa"
+            ]
+        ]
+    },
+    {
+        "id": "a96f9aa318ea82cd",
+        "type": "function",
+        "z": "f9f18716a14f60ce",
+        "name": "Format DB Data",
+        "func": "// ------------------------------\n// Format DB Data (Part 1)\n// 构建基础字段并触发相关性查询\n// ------------------------------\n\nvar pollutionData = msg.pollutionData || flow.get('lastPollutionData');\nvar weatherData   = msg.weatherData   || flow.get('currentWeatherData') || {};\n\nif (!pollutionData) {\n    node.warn(\"FormatDB: 无污染数据，终止\");\n    return null;\n}\n\nfunction safe(v){ return (typeof v === \"number\" && !isNaN(v)) ? v : 0; }\n\nweatherData = {\n    temperature: safe(weatherData.temperature),\n    humidity: safe(weatherData.humidity),\n    wind_speed: safe(weatherData.wind_speed),\n    rainfall: safe(weatherData.rainfall),\n    location: weatherData.location || \"Hong Kong\"\n};\n\nvar avgAQHI = parseFloat(\n    (pollutionData.data.reduce((s,v)=>s+v.aqhi,0) / pollutionData.data.length).toFixed(2)\n);\n\n// 暂存基础记录，后面要合并\nmsg.baseRecord = {\n    timestamp: new Date(),\n    air_quality: {\n        stations: pollutionData.data,\n        average_aqhi: avgAQHI,\n        update_time: pollutionData.updateTime\n    },\n    weather: weatherData\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1460,
+        "y": 340,
+        "wires": [
+            [
+                "ee819561838ebbbf"
+            ]
+        ]
+    },
+    {
+        "id": "91a661faf24d257a",
+        "type": "http request",
+        "z": "f9f18716a14f60ce",
+        "name": "HKO Weather Data Request",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=en",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 900,
+        "y": 260,
+        "wires": [
+            [
+                "5cfa036599ccc355"
+            ]
+        ]
+    },
+    {
+        "id": "5cfa036599ccc355",
+        "type": "json",
+        "z": "f9f18716a14f60ce",
+        "name": "Parse Weather JSON",
+        "property": "payload",
+        "action": "",
+        "pretty": false,
+        "x": 1180,
+        "y": 260,
+        "wires": [
+            [
+                "11130f0469c840e1"
+            ]
+        ]
+    },
+    {
+        "id": "11130f0469c840e1",
+        "type": "function",
+        "z": "f9f18716a14f60ce",
+        "name": "Process Weather Data",
+        "func": "var weatherData = {\n    timestamp: new Date(),\n    temperature: 0,\n    humidity: 0,\n    wind_speed: parseFloat((flow.get(\"lastWindSpeed\") || 0).toFixed(2)),\n    rainfall: 0,\n    location: \"Hong Kong\"\n};\n\nnode.warn(\"气象数据键: \" + Object.keys(msg.payload || {}));\n\n/* -------------------------------------------------------------\n   1. 温度（全港平均值）\n------------------------------------------------------------- */\nif (msg.payload.temperature && msg.payload.temperature.data) {\n    var tempData = msg.payload.temperature.data;\n    node.warn(\"温度数据数量: \" + tempData.length);\n\n    var totalTemp = 0;\n    var tempCount = 0;\n\n    tempData.forEach(t => {\n        var v = parseFloat(t.value);\n        if (!isNaN(v)) {\n            totalTemp += v;\n            tempCount++;\n        }\n    });\n\n    if (tempCount > 0) {\n        weatherData.temperature = parseFloat((totalTemp / tempCount).toFixed(2));\n        node.warn(\"全港平均温度: \" + weatherData.temperature.toFixed(2));\n    }\n}\n\n/* -------------------------------------------------------------\n   2. 湿度（全港平均值）\n------------------------------------------------------------- */\nif (msg.payload.humidity && msg.payload.humidity.data) {\n    var humidityData = msg.payload.humidity.data;\n    node.warn(\"湿度数据数量: \" + humidityData.length);\n\n    var totalH = 0;\n    var countH = 0;\n\n    humidityData.forEach(h => {\n        var v = parseFloat(h.value);\n        if (!isNaN(v)) {\n            totalH += v;\n            countH++;\n        }\n    });\n\n    if (countH > 0) {\n        weatherData.humidity = parseFloat((totalH / countH).toFixed(2));\n        node.warn(\"全港平均湿度: \" + weatherData.humidity.toFixed(2));\n    }\n}\n\n/* -------------------------------------------------------------\n   3. 降雨量（全港平均 max）\n------------------------------------------------------------- */\nif (msg.payload.rainfall && msg.payload.rainfall.data) {\n    var rainfallData = msg.payload.rainfall.data;\n    node.warn(\"降雨数据数量: \" + rainfallData.length);\n\n    var totalRain = 0;\n    var countRain = 0;\n\n    rainfallData.forEach(r => {\n        var v = parseFloat(r.max);\n        if (!isNaN(v)) {\n            totalRain += v;\n            countRain++;\n        }\n    });\n\n    if (countRain > 0) {\n        weatherData.rainfall = parseFloat((totalRain / countRain).toFixed(2));\n        node.warn(\"全港平均降雨量: \" + weatherData.rainfall.toFixed(2));\n    }\n}\n\n/* -------------------------------------------------------------\n   5. 最终输出\n------------------------------------------------------------- */\nnode.warn(\"最终气象数据: \" + JSON.stringify(weatherData));\n\nmsg.weatherData = weatherData;\nflow.set(\"currentWeatherData\", weatherData);\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1440,
+        "y": 260,
+        "wires": [
+            [
+                "9b826af8010677fb"
+            ]
+        ]
+    },
+    {
+        "id": "1f819f224d567231",
+        "type": "function",
+        "z": "f9f18716a14f60ce",
+        "name": "Query for UI",
+        "func": "// 名称: 查询最新数据\nmsg.payload = [\n    {\n        \"$query\": {}\n    },\n    {\n        \"sort\": {\n            \"timestamp\": -1\n        },\n        \"limit\": 1\n    }\n]\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 500,
+        "wires": [
+            [
+                "7e0dec1dcdd548ee"
+            ]
+        ]
+    },
+    {
+        "id": "7e0dec1dcdd548ee",
+        "type": "mongodb3 in",
+        "z": "f9f18716a14f60ce",
+        "service": "_ext_",
+        "configNode": "0602fb5b6238ad6e",
+        "name": "Query Visual Data",
+        "collection": "AirQualityWeather",
+        "operation": "findOne",
+        "x": 610,
+        "y": 500,
+        "wires": [
+            [
+                "714afad8df1f3c96",
+                "08933d8eb823fc27",
+                "cbabd8d9e0e95b83"
+            ]
+        ]
+    },
+    {
+        "id": "0f08cca128eb656e",
+        "type": "inject",
+        "z": "f9f18716a14f60ce",
+        "name": "refresh_ui",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "60",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 230,
+        "y": 500,
+        "wires": [
+            [
+                "1f819f224d567231"
+            ]
+        ]
+    },
+    {
+        "id": "f2b70e05dea26e3f",
+        "type": "inject",
+        "z": "f9f18716a14f60ce",
+        "name": "refresh_trend",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "300",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 120,
+        "y": 720,
+        "wires": [
+            [
+                "49a3410713d35020"
+            ]
+        ]
+    },
+    {
+        "id": "714afad8df1f3c96",
+        "type": "ui_template",
+        "z": "f9f18716a14f60ce",
+        "group": "45bbcaa2fa090c13",
+        "name": "AQHI Real-Time Monitoring",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "format": "<div class=\"dashboard-card aqhi-card\">\n    <div class=\"card-header\">\n        <h3>🌫️ Air Quality Health Index</h3>\n        <div class=\"update-time\">{{msg.payload.metadata.collection_time | date:'HH:mm'}}</div>\n    </div>\n\n    <div class=\"main-value\">\n        <span class=\"value\">{{msg.payload.air_quality.average_aqhi}}</span>\n        <span class=\"unit\">AQHI</span>\n    </div>\n\n    <div class=\"aqhi-level\" ng-class=\"getAQHILevel(msg.payload.air_quality.average_aqhi)\">\n        {{getAQHIDescription(msg.payload.air_quality.average_aqhi)}}\n    </div>\n\n    <div class=\"stations-info\">\n        <div class=\"station-count\">\n            <i class=\"fa fa-map-marker\"></i>\n            {{msg.payload.air_quality.stations.length}} Monitoring Station\n        </div>\n        <div class=\"station-highlight\">\n            Highest: {{getMaxAQHI(msg.payload.air_quality.stations)}}\n            Lowest: {{getMinAQHI(msg.payload.air_quality.stations)}}\n        </div>\n    </div>\n</div>\n\n<script>\n    (function(scope) {\n    scope.getAQHILevel = function(aqhi) {\n        if (aqhi <= 3) return 'level-low';\n        if (aqhi <= 6) return 'level-medium';\n        if (aqhi <= 7) return 'level-high';\n        return 'level-very-high';\n    };\n    \n    scope.getAQHIDescription = function(aqhi) {\n        if (aqhi <= 3) return 'Low Risk';\n        if (aqhi <= 6) return 'Medium Risk';\n        if (aqhi <= 7) return 'High Risk';\n        return 'Very High Risk';\n    };\n    \n    scope.getMaxAQHI = function(stations) {\n        return Math.max(...stations.map(s => s.aqhi));\n    };\n    \n    scope.getMinAQHI = function(stations) {\n        return Math.min(...stations.map(s => s.aqhi));\n    };\n})(scope);\n</script>\n\n<style>\n    .aqhi-card {\n        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);\n    }\n\n    .aqhi-card .value {\n        font-size: 3em;\n        color: white;\n    }\n\n    .level-low {\n        color: #4CAF50;\n    }\n\n    .level-medium {\n        color: #FFC107;\n    }\n\n    .level-high {\n        color: #FF9800;\n    }\n\n    .level-very-high {\n        color: #F44336;\n    }\n</style>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 860,
+        "y": 440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "08933d8eb823fc27",
+        "type": "ui_template",
+        "z": "f9f18716a14f60ce",
+        "group": "45bbcaa2fa090c13",
+        "name": "Meteorological Data Panel",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "format": "<div class=\"dashboard-card weather-card\">\n    <div class=\"card-header\">\n        <h3>🌤️ Real-time Weather Data</h3>\n        <div class=\"location\">{{msg.payload.weather.location}}</div>\n    </div>\n    \n    <div class=\"weather-grid\">\n        <div class=\"weather-item temperature\">\n            <div class=\"icon\">🌡️</div>\n            <div class=\"info\">\n                <div class=\"label\">Temperature</div>\n                <div class=\"value\">{{msg.payload.weather.temperature}}°C</div>\n            </div>\n        </div>\n        \n        <div class=\"weather-item humidity\">\n            <div class=\"icon\">💧</div>\n            <div class=\"info\">\n                <div class=\"label\">Humidity</div>\n                <div class=\"value\">{{msg.payload.weather.humidity}}%</div>\n            </div>\n        </div>\n        \n        <div class=\"weather-item wind\">\n            <div class=\"icon\">🌬️</div>\n            <div class=\"info\">\n                <div class=\"label\">Wind Speed</div>\n                <div class=\"value\">{{msg.payload.weather.wind_speed}} km/h</div>\n            </div>\n        </div>\n        \n        <div class=\"weather-item rainfall\">\n            <div class=\"icon\">🌧️</div>\n            <div class=\"info\">\n                <div class=\"label\">Rainfall</div>\n                <div class=\"value\">{{msg.payload.weather.rainfall}} mm</div>\n            </div>\n        </div>\n    </div>\n</div>\n\n<style>\n.weather-card { \n    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);\n}\n.weather-grid { \n    display: grid; \n    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));\n    gap: 10px; \n    margin-top: 15px;\n}\n.weather-item {\n    background: rgba(255,255,255,0.2);\n    padding: 10px;\n    border-radius: 8px;\n    text-align: center;\n}\n.weather-item .value {\n    font-size: 1.2em;\n    font-weight: bold;\n    color: white;\n}\n.weather-item .sub-value {\n    font-size: 0.8em;\n    opacity: 0.8;\n}\n</style>\n",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 860,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "cbabd8d9e0e95b83",
+        "type": "ui_template",
+        "z": "f9f18716a14f60ce",
+        "group": "45bbcaa2fa090c13",
+        "name": "Analysis of the Relationship Between Pollution and Meteorology",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "format": "<div class=\"dashboard-card correlation-card\">\n    <div class=\"card-header\">\n        <h3>📊 Pollution-Meteorological Correlation</h3>\n        <div class=\"score-badge\">\n            {{calcScore(msg.payload.correlation.meteo_aqhi_corr)}} / 10\n        </div>\n    </div>\n\n    <div class=\"interpretation\">\n        {{msg.payload.interpretation}}\n    </div>\n\n    <h4>🔍 Correlation Coefficient Factors (Pearson r)</h4>\n    <div class=\"corr-list\">\n        <div class=\"corr-item\">\n            🌡️ Temperature: <b>{{msg.payload.correlation.meteo_aqhi_corr.temperature}}</b>\n        </div>\n        <div class=\"corr-item\">\n            💧 Humidity: <b>{{msg.payload.correlation.meteo_aqhi_corr.humidity}}</b>\n        </div>\n        <div class=\"corr-item\">\n            💨 Wind Speed: <b>{{msg.payload.correlation.meteo_aqhi_corr.wind_speed}}</b>\n        </div>\n        <div class=\"corr-item\">\n            🌧️ Rainfall: <b>{{msg.payload.correlation.meteo_aqhi_corr.rainfall}}</b>\n        </div>\n    </div>\n\n    <h4>📈 Overall Impact Intensity</h4>\n    <div class=\"impact-bar\">\n    <div class=\"impact-fill\" ng-style=\"{'width': getImpactWidth(calcScore(msg.payload.correlation.meteo_aqhi_corr))}\"></div>\n    </div>\n</div>\n\n<script>\n    (function(scope) {\n\n    scope.calcScore = function(corr) {\n        if (!corr) return 0;\n\n        var vals = [\n            Math.abs(corr.temperature || 0),\n            Math.abs(corr.humidity || 0),\n            Math.abs(corr.wind_speed || 0),\n            Math.abs(corr.rainfall || 0)\n        ];\n\n        var sum = 0;\n        for (var i = 0; i < vals.length; i++) sum += vals[i];\n        var avg = sum / vals.length;         // 0 ~ 1\n\n        return Math.round(avg * 10);\n    };\n\n    scope.getImpactWidth = function(score) {\n        if (!score) return \"0%\";\n        var s = Math.max(0, Math.min(score, 10));\n        return (s * 10) + \"%\";\n    };\n\n})(scope);\n</script>\n\n<style>\n    .correlation-card {\n        background: linear-gradient(135deg, #ff6b6b 0%, #feca57 100%);\n        padding: 10px;\n        border-radius: 8px;\n    }\n\n    .score-badge {\n        background: rgba(255, 255, 255, 0.3);\n        padding: 5px 10px;\n        border-radius: 20px;\n        font-weight: bold;\n        min-width: 60px;\n        text-align: center;\n    }\n\n    .corr-list {\n        margin: 10px 0;\n    }\n\n    .corr-item {\n        padding: 5px 0;\n    }\n\n    .impact-bar {\n        background: rgba(255, 255, 255, 0.3);\n        height: 20px;\n        border-radius: 10px;\n        margin: 10px 0;\n        overflow: hidden;\n    }\n\n    .impact-fill {\n        height: 100%;\n        background: linear-gradient(90deg, #4CAF50, #FFC107, #F44336);\n        transition: width 0.5s ease;\n    }\n</style>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 970,
+        "y": 560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3f1202d8b1610097",
+        "type": "function",
+        "z": "f9f18716a14f60ce",
+        "name": "Query 24-hour data",
+        "func": "// -----------------------------\n// Trend Range Handler + Query\n// -----------------------------\n\nvar now = new Date();\nvar startTime = new Date();\n\n// 默认：过去24小时（用于第一次打开UI时）\nvar defaultRange = \"24h\";\n\n// 如果 dropdown 发来 topic=trend_range，则使用 payload 值\nvar range = (msg.topic === \"trend_range\") ? msg.payload : defaultRange;\n\nnode.warn(\"Query range selected: \" + range);\n\n// ---- 根据 range 设置时间 ----\nswitch (range) {\n    case \"24h\":\n        startTime.setHours(now.getHours() - 24);\n        break;\n\n    case \"7d\":\n        startTime.setDate(now.getDate() - 7);\n        break;\n\n    case \"30d\":\n        startTime.setDate(now.getDate() - 30);\n        break;\n\n    case \"all\":\n        startTime = new Date(\"2000-01-01T00:00:00Z\");   // 非常小的时间 → 全部数据\n        break;\n\n    default:\n        // 出现异常时 fallback 为24小时\n        startTime.setHours(now.getHours() - 24);\n        break;\n}\n\n// ---- 构造 MongoDB 查询 ----\nmsg.payload = {\n    timestamp: { $gte: startTime, $lt: now },\n\n    // ★ 过滤掉 fallback 数据（avgAQHI=0）\n    \"air_quality.average_aqhi\": { $ne: 0 }\n};\n\nnode.warn(\"MongoDB query payload:\");\nnode.warn(msg.payload);\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 720,
+        "wires": [
+            [
+                "6777bcc7ea841c8f"
+            ]
+        ]
+    },
+    {
+        "id": "6777bcc7ea841c8f",
+        "type": "mongodb3 in",
+        "z": "f9f18716a14f60ce",
+        "service": "_ext_",
+        "configNode": "0602fb5b6238ad6e",
+        "name": "Query trend data",
+        "collection": "AirQualityWeather",
+        "operation": "find.toArray",
+        "x": 610,
+        "y": 720,
+        "wires": [
+            [
+                "2ae806112b4992a9",
+                "09754f316245fdef"
+            ]
+        ]
+    },
+    {
+        "id": "2251d5ae87be74e7",
+        "type": "function",
+        "z": "f9f18716a14f60ce",
+        "name": "Processing AQHI trend data",
+        "func": "// ---- 将输入转为纯数组 ----\nlet rows = msg.payload;\nif (rows && !Array.isArray(rows)) {\n    rows = Object.values(rows);\n}\nif (!rows || rows.length === 0) {\n    node.warn(\"无趋势数据\");\n    msg.payload = [{\n        series: [\"AQHI\"],\n        data: [[]]\n    }];\n    return msg;\n}\n\n// ---- Dashboard 2.0 所需图表格式 ----\nlet series = [\"平均AQHI\", \"最高AQHI\", \"最低AQHI\"];\nlet data = [[], [], []];\n\n// ---- 生成趋势点 ----\nrows.forEach(r => {\n    const ts = new Date(r.timestamp).getTime();\n    const avg = r.air_quality?.average_aqhi ?? 0;\n    const aqhis = (r.air_quality?.stations ?? []).map(s => s.aqhi);\n    const max = aqhis.length ? Math.max(...aqhis) : 0;\n    const min = aqhis.length ? Math.min(...aqhis) : 0;\n\n    data[0].push({ x: ts, y: avg });\n    data[1].push({ x: ts, y: max });\n    data[2].push({ x: ts, y: min });\n});\n\n// ---- 输出给 Dashboard 2.0 Chart（★ 必须用数组包裹）----\nmsg.payload = [{\n    series,\n    data\n}];\n\nreturn msg;\n\n\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1100,
+        "y": 640,
+        "wires": [
+            [
+                "8c65a7d89de13dd6",
+                "84e20b254aac7d25"
+            ]
+        ]
+    },
+    {
+        "id": "d60c5a93ce3c7eb2",
+        "type": "function",
+        "z": "f9f18716a14f60ce",
+        "name": "Processing meteorological trend data",
+        "func": "let rows = msg.payload;\nif (rows && !Array.isArray(rows)) rows = Object.values(rows);\nif (!rows.length) {\n    msg.payload = [{\n        series: [\"温度\", \"湿度\", \"风速\", \"降雨量\"],\n        data: [[], [], [], []]\n    }];\n    return msg;\n}\n\n// 增加降雨量\nlet series = [\"温度\", \"湿度\", \"风速\", \"降雨量\"];\nlet data = [[], [], [], []];\n\nrows.forEach(r => {\n    let ts = new Date(r.timestamp).getTime();\n\n    // 温度\n    data[0].push({ x: ts, y: Number(r.weather.temperature) });\n    // 湿度\n    data[1].push({ x: ts, y: Number(r.weather.humidity) });\n    // 风速（驼峰风速）\n    data[2].push({ x: ts, y: Number(r.weather.wind_speed ?? 0) });\n    // 降雨量（即使为 0 也画线）\n    data[3].push({ x: ts, y: Number(r.weather.rainfall ?? 0) });\n});\n\nmsg.payload = [{\n    series,\n    data\n}];\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1130,
+        "y": 720,
+        "wires": [
+            [
+                "6deb761989c2138d",
+                "65580f4d150e8dcd"
+            ]
+        ]
+    },
+    {
+        "id": "a03a5a233742ad62",
+        "type": "function",
+        "z": "f9f18716a14f60ce",
+        "name": "Handle association analysis trends",
+        "func": "// Handle association analysis trends\n// 绘制四个气象因子与 AQHI 的相关系数趋势\n\nlet rows = msg.payload;\nif (!Array.isArray(rows)) rows = Object.values(rows || {});\n\nlet tempData = [];\nlet humData = [];\nlet windData = [];\nlet rainData = [];\n\nrows.forEach(r => {\n    let ts = new Date(r.timestamp).getTime();\n    let corr = r.correlation?.meteo_aqhi_corr;\n\n    if (!corr) return;\n\n    tempData.push({ x: ts, y: corr.temperature ?? 0 });\n    humData.push({ x: ts, y: corr.humidity ?? 0 });\n    windData.push({ x: ts, y: corr.wind_speed ?? 0 });\n    rainData.push({ x: ts, y: corr.rainfall ?? 0 });\n});\n\nmsg.payload = [{\n    series: [\"温度相关系数\", \"湿度相关系数\", \"风速相关系数\", \"降雨相关系数\"],\n    data: [tempData, humData, windData, rainData]\n}];\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1120,
+        "y": 800,
+        "wires": [
+            [
+                "27942e615d7dcb44",
+                "c6367b459354e33e"
+            ]
+        ]
+    },
+    {
+        "id": "8c65a7d89de13dd6",
+        "type": "ui_chart",
+        "z": "f9f18716a14f60ce",
+        "name": "AQHI Trend Chart",
+        "group": "45bbcaa2fa090c13",
+        "order": 3,
+        "width": "6",
+        "height": "8",
+        "label": " AQHI Trend (24hr)",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1390,
+        "y": 640,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6deb761989c2138d",
+        "type": "ui_chart",
+        "z": "f9f18716a14f60ce",
+        "name": "Trends in meteorological parameters",
+        "group": "45bbcaa2fa090c13",
+        "order": 4,
+        "width": "6",
+        "height": "8",
+        "label": "Weather Trend",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1450,
+        "y": 720,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "27942e615d7dcb44",
+        "type": "ui_chart",
+        "z": "f9f18716a14f60ce",
+        "name": "Correlation Analysis Trend Chart",
+        "group": "45bbcaa2fa090c13",
+        "order": 5,
+        "width": 0,
+        "height": 0,
+        "label": "Correlation Trend",
+        "chartType": "line",
+        "legend": "false",
+        "xformat": "HH:mm:ss",
+        "interpolate": "linear",
+        "nodata": "",
+        "dot": false,
+        "ymin": "",
+        "ymax": "",
+        "removeOlder": 1,
+        "removeOlderPoints": "",
+        "removeOlderUnit": "3600",
+        "cutout": 0,
+        "useOneColor": false,
+        "useUTC": false,
+        "colors": [
+            "#1f77b4",
+            "#aec7e8",
+            "#ff7f0e",
+            "#2ca02c",
+            "#98df8a",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "outputs": 1,
+        "useDifferentColor": false,
+        "className": "",
+        "x": 1430,
+        "y": 800,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "9b826af8010677fb",
+        "type": "function",
+        "z": "f9f18716a14f60ce",
+        "name": "Combine AQHI + Weather Before DB",
+        "func": "// -----------------------------\n//   Reliable AQHI + Weather Combiner\n//   Final Stable Version\n// -----------------------------\n\nnode.warn(\n    \"Combine 收到消息: weather=\" + !!msg.weatherData +\n    \", pollution=\" + !!msg.pollutionData\n);\n\n// 获取缓存的 pending 数据\nlet pendingWeather = flow.get(\"pending_weather\") || null;\nlet pendingPollution = flow.get(\"pending_pollution\") || null;\n\n\n// ======================================================\n// 1) 仅收到天气\n// ======================================================\nif (msg.weatherData && !msg.pollutionData) {\n\n    node.warn(\"Combine: 收到天气 → 缓存天气\");\n\n    // ★ 存为独立副本（避免引用被后续流程修改）\n    flow.set(\"pending_weather\", { ...msg.weatherData });\n\n    // ★ 永远更新最新天气（供 Format DB Data 使用）\n    flow.set(\"currentWeatherData\", { ...msg.weatherData });\n\n    // 若已有待处理污染 → 合并\n    if (pendingPollution) {\n\n        node.warn(\"Combine: 缓存中已有污染 → 合并\");\n\n        msg.weatherData = { ...msg.weatherData };\n        msg.pollutionData = { ...pendingPollution };\n\n        flow.set(\"pending_weather\", null);\n        flow.set(\"pending_pollution\", null);\n\n        return msg;\n    }\n\n    return null;\n}\n\n\n// ======================================================\n// 2) 仅收到污染\n// ======================================================\nif (msg.pollutionData && !msg.weatherData) {\n\n    node.warn(\"Combine: 收到污染 → 缓存污染\");\n\n    flow.set(\"pending_pollution\", { ...msg.pollutionData });\n\n    // 若已有天气 → 合并\n    if (pendingWeather) {\n\n        node.warn(\"Combine: 缓存中已有天气 → 合并\");\n\n        msg.weatherData = { ...pendingWeather };\n        msg.pollutionData = { ...msg.pollutionData };\n\n        // 更新最新天气\n        flow.set(\"currentWeatherData\", { ...pendingWeather });\n\n        flow.set(\"pending_weather\", null);\n        flow.set(\"pending_pollution\", null);\n\n        return msg;\n    }\n\n    return null;\n}\n\n\n// ======================================================\n// 3) 同时有天气与污染（少见但支持）\n// ======================================================\nif (msg.weatherData && msg.pollutionData) {\n\n    node.warn(\"Combine: 天气 + 污染同时到达 → 直接通过\");\n\n    flow.set(\"currentWeatherData\", { ...msg.weatherData });\n\n    flow.set(\"pending_weather\", null);\n    flow.set(\"pending_pollution\", null);\n\n    return msg;\n}\n\n\n// ======================================================\n// 4) 异常情况，无数据\n// ======================================================\nnode.warn(\"Combine: 输入不完整 → 忽略\");\nreturn null;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1730,
+        "y": 260,
+        "wires": [
+            [
+                "a96f9aa318ea82cd"
+            ]
+        ]
+    },
+    {
+        "id": "2ae806112b4992a9",
+        "type": "function",
+        "z": "f9f18716a14f60ce",
+        "name": "Format Trend Data",
+        "func": "// ------------------------------\n// 修复 MongoDB 返回 {0:{},1:{},...}\n// ------------------------------\nlet records = msg.payload;\n\n// 如果 payload 是对象而不是数组 → 转成数组\nif (records && !Array.isArray(records) && typeof records === \"object\") {\n    node.warn(\"Format Trend Data：收到对象伪数组 → 自动转换\");\n    records = Object.values(records);\n}\n\nif (!records || !Array.isArray(records) || records.length === 0) {\n    node.warn(\"Format Trend Data：没有数据 → 返回空数组\");\n    msg.payload = [];\n    return msg;\n}\n\n// 直接把正确数组写回 payload\nmsg.payload = records;\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 830,
+        "y": 720,
+        "wires": [
+            [
+                "2251d5ae87be74e7",
+                "d60c5a93ce3c7eb2",
+                "a03a5a233742ad62",
+                "b9388b390714a923"
+            ]
+        ]
+    },
+    {
+        "id": "09754f316245fdef",
+        "type": "debug",
+        "z": "f9f18716a14f60ce",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 760,
+        "y": 880,
+        "wires": []
+    },
+    {
+        "id": "b9388b390714a923",
+        "type": "debug",
+        "z": "f9f18716a14f60ce",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 980,
+        "y": 880,
+        "wires": []
+    },
+    {
+        "id": "84e20b254aac7d25",
+        "type": "debug",
+        "z": "f9f18716a14f60ce",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1360,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "65580f4d150e8dcd",
+        "type": "debug",
+        "z": "f9f18716a14f60ce",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1400,
+        "y": 940,
+        "wires": []
+    },
+    {
+        "id": "c6367b459354e33e",
+        "type": "debug",
+        "z": "f9f18716a14f60ce",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1380,
+        "y": 1040,
+        "wires": []
+    },
+    {
+        "id": "49a3410713d35020",
+        "type": "ui_dropdown",
+        "z": "f9f18716a14f60ce",
+        "name": "Select Trend Range",
+        "label": "Trend Range",
+        "tooltip": "",
+        "place": "Select range",
+        "group": "45bbcaa2fa090c13",
+        "order": 6,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "multiple": false,
+        "options": [
+            {
+                "label": "Last 24 hours",
+                "value": "24h",
+                "type": "str"
+            },
+            {
+                "label": "Last 7 days",
+                "value": "7d",
+                "type": "str"
+            },
+            {
+                "label": "Last 30 days",
+                "value": "30d",
+                "type": "str"
+            },
+            {
+                "label": "All data",
+                "value": "all",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "trend_range",
+        "topicType": "str",
+        "className": "",
+        "x": 240,
+        "y": 800,
+        "wires": [
+            [
+                "3f1202d8b1610097"
+            ]
+        ]
+    },
+    {
+        "id": "0dee97427cc77780",
+        "type": "inject",
+        "z": "f9f18716a14f60ce",
+        "name": "Fetch Wind CSV",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "600",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 550,
+        "y": 340,
+        "wires": [
+            [
+                "5d90f21be5871f56"
+            ]
+        ]
+    },
+    {
+        "id": "5d90f21be5871f56",
+        "type": "http request",
+        "z": "f9f18716a14f60ce",
+        "name": "Fetch Wind Data",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "https://data.weather.gov.hk/weatherAPI/hko_data/regional-weather/latest_10min_wind.csv",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 770,
+        "y": 340,
+        "wires": [
+            [
+                "ad33aba80b6dd9d8"
+            ]
+        ]
+    },
+    {
+        "id": "ad33aba80b6dd9d8",
+        "type": "csv",
+        "z": "f9f18716a14f60ce",
+        "name": "CSV Parser",
+        "spec": "rfc",
+        "sep": ",",
+        "hdrin": "",
+        "hdrout": "none",
+        "multi": "mult",
+        "ret": "\\r\\n",
+        "temp": "",
+        "skip": "0",
+        "strings": true,
+        "include_empty_strings": "",
+        "include_null_values": "",
+        "x": 970,
+        "y": 340,
+        "wires": [
+            [
+                "dc9dcc2f74b4dfcb"
+            ]
+        ]
+    },
+    {
+        "id": "dc9dcc2f74b4dfcb",
+        "type": "function",
+        "z": "f9f18716a14f60ce",
+        "name": "Process Wind CSV",
+        "func": "/**\n * 输入：msg.payload = CSV 解析后的数组\n * 示例：\n * [\n *   {\"Station\":\"Chek Lap Kok\",\"Direction\":\"N\",\"Speed\":\"28\",\"Gust\":\"35\",\"Time\":\"2025-11-29 10:20\"},\n *   {\"Station\":\"Waglan Island\",\"Direction\":\"E\",\"Speed\":\"35\",\"Gust\":\"50\",\"Time\":\"2025-11-29 10:20\"},\n *   ...\n * ]\n */\n\nlet rows = msg.payload;\nrows = rows.slice(1);\nif (!Array.isArray(rows) || rows.length === 0) {\n    node.warn(\"Wind CSV 为空，使用 fallback 风速\");\n    msg.windSpeed = flow.get(\"lastWindSpeed\") || 8;\n    return msg;\n}\n\nnode.warn(\"Wind CSV 数量: \" + rows.length);\n\n// 统一转数字\nlet speeds = [];\nnode.warn(\"CSV 字段名：\" + Object.keys(rows[0]).join(\" | \"));\nnode.warn(\"第一行内容：\" + JSON.stringify(rows[0]));\n\nrows.forEach(r => {\n    let s = parseFloat(r.col4);\n    if (!isNaN(s) && s >= 0) {\n        speeds.push(s);\n    }\n});\n\n// 如果没有有效风速\nif (speeds.length === 0) {\n    node.warn(\"CSV 中没有有效风速，使用 fallback\");\n    msg.windSpeed = flow.get(\"lastWindSpeed\") || 8;\n    return msg;\n}\n\n//全港平均风速\nlet avg = speeds.reduce((a,b)=>a+b, 0) / speeds.length;\n\n// 写入 flow\nflow.set(\"lastWindSpeed\", avg);\n\nnode.warn(\"真实风速（平滑后）：\" + avg.toFixed(2) + \" km/h\");\n\nmsg.windSpeed = avg;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1170,
+        "y": 340,
+        "wires": [
+            [
+                "11130f0469c840e1"
+            ]
+        ]
+    },
+    {
+        "id": "ee819561838ebbbf",
+        "type": "function",
+        "z": "f9f18716a14f60ce",
+        "name": "Prepare Correlation Query",
+        "func": "msg.payload = [\n    { $sort: { timestamp: -1 } },\n    { $limit: 50 }\n];\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1680,
+        "y": 340,
+        "wires": [
+            [
+                "8661e2ae3cfd9def",
+                "be59cedd9b07d7cc"
+            ]
+        ]
+    },
+    {
+        "id": "25bdaae786c72d52",
+        "type": "function",
+        "z": "f9f18716a14f60ce",
+        "name": "Compute Pearson Correlation",
+        "func": "// ===============================================\n// Compute Pearson Correlation (Final Stable Version)\n// ===============================================\n\n// ----------- 1. Normalize MongoDB Output -----------\nlet raw = msg.payload;\n\nlet docs =\n    Array.isArray(raw) ? raw :\n    Array.isArray(raw?.documents) ? raw.documents :\n    Array.isArray(raw?.result) ? raw.result :\n    Array.isArray(raw?.cursor?.firstBatch) ? raw.cursor.firstBatch :\n    Object.values(raw || {});   // fallback: convert object {0:{},1:{}} → array\n\nif (!Array.isArray(docs)) {\n    node.error(\"历史数据格式异常：非数组\", raw);\n    return null;\n}\n\n// ----------- 2. Extract Valid Historical Samples -----------\n\nlet aqhi = [], temp = [], hum = [], wind = [], rain = [];\n\n// 避免遭遇字符串类型、undefined、null\nfunction valid(v) {\n    return v !== undefined && v !== null && !isNaN(Number(v));\n}\n\n// 遍历历史记录\ndocs.forEach(d => {\n\n    // 你的数据库格式： air_quality.average_aqhi （统一字段）\n    let aq = d.air_quality?.average_aqhi;\n\n    // 如果 AQHI 为 0（fallback），则跳过 —— ★ 关键修复点\n    if (!valid(aq) || Number(aq) === 0) return;\n\n    // 天气字段（你的数据库统一格式）\n    let t = d.weather?.temperature;\n    let h = d.weather?.humidity;\n    let w = d.weather?.wind_speed;\n    let r = d.weather?.rainfall;\n\n    // 若任意字段无效，则跳过该样本\n    if (!valid(t) || !valid(h) || !valid(w) || r === undefined || r === null) {\n        return;\n    }\n\n    aqhi.push(Number(aq));\n    temp.push(Number(t));\n    hum.push(Number(h));\n    wind.push(Number(w));\n    rain.push(Number(r));\n});\n\n// ----------- 3. Check Minimum Data Requirements -----------\n\nif (aqhi.length < 5) {\n    node.warn(\"有效历史记录不足：\" + aqhi.length);\n\n    msg.correlation = {\n        meteo_aqhi_corr: {\n            temperature: 0,\n            humidity: 0,\n            wind_speed: 0,\n            rainfall: 0\n        },\n        strongest_factor: \"none\",\n        interpretation: \"历史数据不足，无法进行相关性分析\"\n    };\n\n    return msg;\n}\n\n// ----------- 4. Pearson Calculation -----------\n\nfunction pearson(x, y) {\n    let n = x.length;\n    if (n < 3) return 0;\n\n    let meanX = x.reduce((a, b) => a + b, 0) / n;\n    let meanY = y.reduce((a, b) => a + b, 0) / n;\n\n    let num = 0, dx2 = 0, dy2 = 0;\n\n    for (let i = 0; i < n; i++) {\n        let dx = x[i] - meanX;\n        let dy = y[i] - meanY;\n        num += dx * dy;\n        dx2 += dx * dx;\n        dy2 += dy * dy;\n    }\n\n    let den = Math.sqrt(dx2 * dy2);\n    return den === 0 ? 0 : Number((num / den).toFixed(3));\n}\n\nlet corr = {\n    temperature: pearson(temp, aqhi),\n    humidity: pearson(hum, aqhi),\n    wind_speed: pearson(wind, aqhi),\n    rainfall: pearson(rain, aqhi)\n};\n\n// ----------- 5. Determine Strongest Factor -----------\n\nlet strongest = Object.keys(corr).reduce((a, b) =>\n    Math.abs(corr[a]) > Math.abs(corr[b]) ? a : b\n);\n\n// ----------- 6. Output -----------\n\nmsg.correlation = {\n    meteo_aqhi_corr: corr,\n    strongest_factor: strongest,\n    interpretation: `当前最显著影响因素：${strongest}（r = ${corr[strongest]}）`\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1490,
+        "y": 420,
+        "wires": [
+            [
+                "f5cdd44ee50c4e50",
+                "4efcb6c7c53db4b6"
+            ]
+        ]
+    },
+    {
+        "id": "f5cdd44ee50c4e50",
+        "type": "function",
+        "z": "f9f18716a14f60ce",
+        "name": "Merge + Insert",
+        "func": "msg.payload = {\n    ...msg.baseRecord,\n    correlation: msg.correlation,\n    metadata: {\n        generated_at: new Date().toISOString()\n    }\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1740,
+        "y": 420,
+        "wires": [
+            [
+                "74256ab37edce232",
+                "cfc9ff8126501aa7"
+            ]
+        ]
+    },
+    {
+        "id": "8661e2ae3cfd9def",
+        "type": "mongodb3 in",
+        "z": "f9f18716a14f60ce",
+        "service": "_ext_",
+        "configNode": "0602fb5b6238ad6e",
+        "name": "MongoDB",
+        "collection": "AirQualityWeather",
+        "operation": "aggregate.toArray",
+        "x": 1900,
+        "y": 340,
+        "wires": [
+            [
+                "519480d9d1dc8366",
+                "d23ea82c3e796903"
+            ]
+        ]
+    },
+    {
+        "id": "cfc9ff8126501aa7",
+        "type": "debug",
+        "z": "f9f18716a14f60ce",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1900,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "be59cedd9b07d7cc",
+        "type": "debug",
+        "z": "f9f18716a14f60ce",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1920,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "519480d9d1dc8366",
+        "type": "debug",
+        "z": "f9f18716a14f60ce",
+        "name": "debug 8",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 2080,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "4efcb6c7c53db4b6",
+        "type": "debug",
+        "z": "f9f18716a14f60ce",
+        "name": "debug 9",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1640,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "d23ea82c3e796903",
+        "type": "function",
+        "z": "f9f18716a14f60ce",
+        "name": "Convert to Array",
+        "func": "let obj = msg.payload;\nlet arr = [];\n\nObject.keys(obj)\n    .filter(k => !isNaN(k))\n    .sort((a,b) => Number(a)-Number(b))\n    .forEach(k => arr.push(obj[k]));\n\nmsg.payload = arr;\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 2100,
+        "y": 340,
+        "wires": [
+            [
+                "25bdaae786c72d52"
+            ]
+        ]
+    },
+    {
+        "id": "456a7273a82114bb",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-mongodb3": "2.0.1",
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]

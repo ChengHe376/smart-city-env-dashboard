@@ -1,0 +1,3 @@
+Node-RED image: nodered/node-red:latest
+MongoDB image: mongo:latest
+

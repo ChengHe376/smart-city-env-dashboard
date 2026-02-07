@@ -1,0 +1,155 @@
+Environment Reproduction Steps
+==============================
+
+This document describes how to reproduce the full environment used in this assignment, 
+including Docker installation, Node-RED setup, MongoDB setup, and flow import steps. 
+Please follow the instructions in order.
+
+------------------------------------------------------------
+1. Install Docker (if not already installed)
+------------------------------------------------------------
+Download and install Docker Desktop from:
+https://www.docker.com/products/docker-desktop/
+
+After installation, confirm success by running:
+    docker --version
+
+------------------------------------------------------------
+2. Pull required Docker images
+------------------------------------------------------------
+Two images were used in this project:
+
+1. Node-RED image:
+    nodered/node-red:latest
+
+2. MongoDB image:
+    mongo:latest
+
+Pull both images:
+    docker pull nodered/node-red:latest
+    docker pull mongo:latest
+
+------------------------------------------------------------
+3. Create a Docker network
+------------------------------------------------------------
+A shared network is required so that Node-RED can communicate with MongoDB:
+
+    docker network create my-app-network
+
+------------------------------------------------------------
+4. Start MongoDB container
+------------------------------------------------------------
+Run MongoDB with username and password authentication:
+
+    docker run -d --name Mymongo --network my-app-network \
+        -p 27017:27017 \
+        -e MONGO_INITDB_ROOT_USERNAME=admin \
+        -e MONGO_INITDB_ROOT_PASSWORD=<YOUR_PASSWORD> \
+        mongo:latest
+
+To verify MongoDB is running:
+    docker ps -a
+
+------------------------------------------------------------
+5. Start Node-RED container
+------------------------------------------------------------
+Create a directory for Node-RED data (optional but recommended):
+
+    mkdir node_red_data
+
+Run Node-RED container with this directory mounted:
+
+    docker run -d --name nodered --network my-app-network \
+        -p 1880:1880 \
+        -v ./node_red_data:/data \
+        nodered/node-red:latest
+
+Check the container status:
+    docker ps -a
+
+------------------------------------------------------------
+6. Access Node-RED interface
+------------------------------------------------------------
+Open a web browser and go to:
+
+    http://localhost:1880
+
+This will open the Node-RED editor.
+
+------------------------------------------------------------
+7. Install required Node-RED modules
+------------------------------------------------------------
+Inside Node-RED:
+1. Click the top-right menu.
+2. Select “Manage Palette”.
+3. Open the “Install” tab.
+4. Search for and install:
+   - node-red-dashboard
+   - node-red-contrib-mongodb3
+
+------------------------------------------------------------
+8. Import the Node-RED flow provided
+------------------------------------------------------------
+1. Open Node-RED editor.
+2. Click the menu → "Import".
+3. Select “Upload”.
+4. Choose the submitted flow file:
+       flows_final.json
+5. Click "Import" and then "Deploy".
+
+This will load all processing logic, including:
+- AQHI RSS collection
+- HKO weather API
+- 10-minute wind speed CSV
+- Data merge and formatting
+- MongoDB insertion
+- Pearson correlation analysis
+- Dashboard display
+
+------------------------------------------------------------
+9. Configure MongoDB connection inside Node-RED
+------------------------------------------------------------
+In the MongoDB node configuration, set the connection URL to:
+
+    mongodb://admin:<YOUR_PASSWORD>@Mymongo:27017/?authSource=admin
+
+Click “Done” → “Deploy”.
+
+------------------------------------------------------------
+10. Access the Dashboard
+------------------------------------------------------------
+Open:
+
+    http://localhost:1880/ui
+
+This will show:
+- Real-time AQHI panel
+- Weather gauges and wind trend chart
+- Pearson correlation results
+
+------------------------------------------------------------
+11. Verify data insertion (optional)
+------------------------------------------------------------
+Enter MongoDB container:
+
+    docker exec -it Mymongo /bin/bash
+
+Start the Mongo shell:
+
+    mongosh
+
+Check database:
+
+    show dbs
+
+Check stored documents:
+
+    use AirQualityWeather
+    db.AirQualityWeather.find().limit(5)
+
+------------------------------------------------------------
+12. End of reproduction steps
+------------------------------------------------------------
+
+Following the above steps will fully reproduce the environment used to develop 
+and run the Node-RED application in this assignment.
